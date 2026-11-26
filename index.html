@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảo Tồn Động Vật Quý Hiếm Tây Nguyên</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        jungle: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            600: '#16a34a',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-nav {
+            background: rgba(2, 44, 34, 0.85);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-emerald-800/40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-900/50 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-tree text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent block">TÂY NGUYÊN</span>
+                    <span class="text-xs text-emerald-400/80 tracking-widest uppercase font-semibold">Bảo Tồn Hoang Dã</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#hero" class="hover:text-emerald-400 transition-colors py-1">Trang chủ</a>
+                <a href="#species" class="hover:text-emerald-400 transition-colors py-1">Động vật quý hiếm</a>
+                <a href="#parks" class="hover:text-emerald-400 transition-colors py-1">Vườn Quốc Gia</a>
+                <a href="#quiz" class="hover:text-emerald-400 transition-colors py-1">Góc Trắc Nghiệm</a>
+                <a href="#pledge" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-5 py-2.5 rounded-full shadow-lg shadow-emerald-900/40 transition-all transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-hand-holding-heart mr-2"></i> Cam Kết Bảo Tồn
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-emerald-800/40 px-4 pt-2 pb-6 space-y-3">
+            <a href="#hero" class="block py-2 text-slate-200 hover:text-emerald-400 border-b border-slate-800">Trang chủ</a>
+            <a href="#species" class="block py-2 text-slate-200 hover:text-emerald-400 border-b border-slate-800">Động vật quý hiếm</a>
+            <a href="#parks" class="block py-2 text-slate-200 hover:text-emerald-400 border-b border-slate-800">Vườn Quốc Gia</a>
+            <a href="#quiz" class="block py-2 text-slate-200 hover:text-emerald-400 border-b border-slate-800">Góc Trắc Nghiệm</a>
+            <a href="#pledge" class="block py-3 text-center bg-emerald-600 text-white font-semibold rounded-lg mt-4">Cam Kết Bảo Tồn</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-32 pb-24 md:pt-44 md:pb-36 flex items-center justify-center overflow-hidden min-h-screen">
+        <!-- Background Overlay & Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1511497584788-876761465586?auto=format&fit=crop&q=80&w=2000" alt="Rừng Tây Nguyên" class="w-full h-full object-cover object-center opacity-35 scale-105 transform animate-pulse duration-10000">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-emerald-950/40"></div>
+            <div class="absolute inset-0 bg-radial-vignette opacity-60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6 backdrop-blur-md">
+                <i class="fa-solid fa-leaf text-emerald-400"></i> Di sản Đa dạng sinh học Việt Nam
+            </span>
+            
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight leading-tight mb-6">
+                TIẾNG GỌI NƠI <br class="hidden sm:inline">
+                <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-green-400 bg-clip-text text-transparent">ĐẠI NGÀN TÂY NGUYÊN</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-light leading-relaxed mb-10">
+                Khám phá và chung tay bảo vệ những loài động vật hoang dã nguy cấp – linh hồn của những cánh rừng già Nam Tây Nguyên trước nguy cơ tuyệt chủng.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#species" class="w-full sm:w-auto px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-lg shadow-xl shadow-emerald-900/50 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <span>Khám phá các loài</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#parks" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-800/80 hover:bg-slate-700/80 text-emerald-300 border border-emerald-500/30 font-semibold text-lg backdrop-blur-md transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Vườn Quốc Gia</span>
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-10 border-t border-slate-800/80">
+                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+                    <div class="text-3xl font-extrabold text-emerald-400">5+</div>
+                    <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Vườn Quốc Gia lớn</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+                    <div class="text-3xl font-extrabold text-amber-400">CR / EN</div>
+                    <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Mức đe dọa cao</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+                    <div class="text-3xl font-extrabold text-teal-400">100+</div>
+                    <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Loài thú quý hiếm</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+                    <div class="text-3xl font-extrabold text-rose-400">Hành Động</div>
+                    <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Ngay hôm nay</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIES CATALOG SECTION -->
+    <section id="species" class="py-20 bg-slate-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Danh Sách Động Vật Quý Hiếm</h2>
+                <p class="text-slate-400">Tra cứu và tìm hiểu tình trạng bảo tồn của những loài động vật đặc trưng đang sống tại cánh rừng đại ngàn Tây Nguyên.</p>
+            </div>
+
+            <!-- SEARCH AND FILTER CONTROLS -->
+            <div class="glass-card rounded-2xl p-6 mb-12 shadow-xl border border-emerald-900/30">
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                    
+                    <!-- Search Input -->
+                    <div class="relative w-full md:w-96">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="search-input" placeholder="Tìm kiếm tên loài, đặc điểm..." 
+                            class="w-full pl-11 pr-4 py-3 bg-slate-950/80 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2 w-full md:w-auto justify-center md:justify-end" id="filter-buttons">
+                        <button data-filter="ALL" class="filter-btn active px-4 py-2 rounded-lg text-sm font-semibold transition bg-emerald-600 text-white shadow-md">
+                            Tất cả
+                        </button>
+                        <button data-filter="CR" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-800 text-rose-400 hover:bg-rose-950/40 border border-rose-900/50">
+                            🔴 Cực kỳ nguy cấp (CR)
+                        </button>
+                        <button data-filter="EN" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-800 text-amber-400 hover:bg-amber-950/40 border border-amber-900/50">
+                            🟠 Nguy cấp (EN)
+                        </button>
+                        <button data-filter="VU" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-800 text-yellow-400 hover:bg-yellow-950/40 border border-yellow-900/50">
+                            🟡 Sắp nguy cấp (VU)
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SPECIES GRID CONTAINER -->
+            <div id="species-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards will be populated dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16">
+                <i class="fa-solid fa-paw text-6xl text-slate-700 mb-4"></i>
+                <h3 class="text-xl font-bold text-slate-300">Không tìm thấy loài động vật phù hợp</h3>
+                <p class="text-slate-500 mt-1">Vui lòng thử từ khóa khác hoặc thay đổi bộ lọc.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NATIONAL PARKS SECTION -->
+    <section id="parks" class="py-20 bg-slate-950 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                
+                <!-- Left: Info -->
+                <div class="lg:w-1/2">
+                    <span class="text-emerald-400 font-semibold text-sm tracking-widest uppercase">Hệ Thống Rừng Dụng Hộ</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 mb-6">Bản Đồ Đa Dạng Sinh Học Vườn Quốc Gia</h2>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Các Vườn Quốc Gia tại Tây Nguyên đóng vai trò là "mái nhà chung" lưu giữ những quần thể thực vật và động vật quý hiếm nhất Châu Á. Đây là vùng địa lý sinh thái quan trọng cần được bảo vệ nghiêm ngặt.
+                    </p>
+
+                    <!-- Parks Tabs/Accordion -->
+                    <div class="space-y-4" id="parks-accordion">
+                        <div class="park-item bg-slate-900 border border-slate-800 rounded-xl p-4 cursor-pointer transition hover:border-emerald-600/60 active-park" onclick="selectPark(0)">
+                            <div class="flex justify-between items-center font-bold text-lg text-emerald-400">
+                                <span><i class="fa-solid fa-mountain-sun mr-2"></i> VQG Yok Đôn (Đắk Lắk)</span>
+                                <i class="fa-solid fa-chevron-right text-sm transform transition duration-300"></i>
+                            </div>
+                            <p class="text-slate-400 text-sm mt-2 park-desc">Vườn quốc gia duy nhất tại Việt Nam bảo tồn hệ sinh thái rừng khộp đặc chủng. Nơi sinh sống của đàn Voi rừng Tây Nguyên và Bò tót.</p>
+                        </div>
+
+                        <div class="park-item bg-slate-900 border border-slate-800 rounded-xl p-4 cursor-pointer transition hover:border-emerald-600/60" onclick="selectPark(1)">
+                            <div class="flex justify-between items-center font-bold text-lg text-slate-200">
+                                <span><i class="fa-solid fa-tree mr-2"></i> VQG Chư Yang Sin (Đắk Lắk)</span>
+                                <i class="fa-solid fa-chevron-right text-sm transform transition duration-300"></i>
+                            </div>
+                            <p class="text-slate-400 text-sm mt-2 hidden park-desc">Sở hữu đỉnh Chư Yang Sin cao 2.442m, nơi bảo tồn Vượn đen má vàng, Chà vá chân xám và nhiều loài chim đặc hữu của Tây Nguyên.</p>
+                        </div>
+
+                        <div class="park-item bg-slate-900 border border-slate-800 rounded-xl p-4 cursor-pointer transition hover:border-emerald-600/60" onclick="selectPark(2)">
+                            <div class="flex justify-between items-center font-bold text-lg text-slate-200">
+                                <span><i class="fa-solid fa-leaf mr-2"></i> VQG Kon Ka Kinh (Gia Lai)</span>
+                                <i class="fa-solid fa-chevron-right text-sm transform transition duration-300"></i>
+                            </div>
+                            <p class="text-slate-400 text-sm mt-2 hidden park-desc">Di sản Vườn Di sản ASEAN với hệ động thực vật phong phú, thủ phủ của loài Chà vá chân xám nguy cấp bậc nhất thế giới.</p>
+                        </div>
+
+                        <div class="park-item bg-slate-900 border border-slate-800 rounded-xl p-4 cursor-pointer transition hover:border-emerald-600/60" onclick="selectPark(3)">
+                            <div class="flex justify-between items-center font-bold text-lg text-slate-200">
+                                <span><i class="fa-solid fa-cloud-sun-rain mr-2"></i> VQG Bidoup - Núi Bà (Lâm Đồng)</span>
+                                <i class="fa-solid fa-chevron-right text-sm transform transition duration-300"></i>
+                            </div>
+                            <p class="text-slate-400 text-sm mt-2 hidden park-desc">Một trong 221 trung tâm chim quan trọng của thế giới, mái nhà của rừng thông lá tẹt nghìn năm và loài vượn linh trưởng.</p>
+                        </div>
+
+                        <div class="park-item bg-slate-900 border border-slate-800 rounded-xl p-4 cursor-pointer transition hover:border-emerald-600/60" onclick="selectPark(4)">
+                            <div class="flex justify-between items-center font-bold text-lg text-slate-200">
+                                <span><i class="fa-solid fa-compass mr-2"></i> VQG Chư Mom Ray (Kon Tum)</span>
+                                <i class="fa-solid fa-chevron-right text-sm transform transition duration-300"></i>
+                            </div>
+                            <p class="text-slate-400 text-sm mt-2 hidden park-desc">Tiếp giáp Lào và Campuchia, có tính đa dạng sinh học cao nhất khu vực Tam giác phát triển với hàng trăm loài động vật ghi tên trong Sách Đỏ.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Visual Representative Interactive Map Card -->
+                <div class="lg:w-1/2 w-full">
+                    <div class="glass-card rounded-2xl p-6 border border-emerald-800/40 relative">
+                        <div class="relative h-80 sm:h-96 w-full rounded-xl overflow-hidden bg-emerald-950/60 flex items-center justify-center border border-slate-800">
+                            <img id="park-img" src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&q=80&w=1000" alt="Vườn Quốc Gia" class="w-full h-full object-cover transition-opacity duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                            
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <span id="park-tag" class="px-3 py-1 bg-emerald-500/80 backdrop-blur-md text-white text-xs font-bold rounded-md">VƯỜN QUỐC GIA</span>
+                                <h3 id="park-title" class="text-2xl font-bold text-white mt-2">VQG Yok Đôn</h3>
+                                <p id="park-location" class="text-emerald-300 text-sm"><i class="fa-solid fa-location-dot mr-1"></i> Buôn Đôn, Đắk Lắk</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 grid grid-cols-2 gap-3 text-center">
+                            <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                <span class="text-xs text-slate-400 block">Diện tích bảo tồn</span>
+                                <span id="park-area" class="font-bold text-emerald-400 text-sm">~115,545 ha</span>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                <span class="text-xs text-slate-400 block">Loài trọng tâm</span>
+                                <span id="park-focus" class="font-bold text-amber-400 text-sm">Voi châu Á, Bò tót</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE QUIZ SECTION -->
+    <section id="quiz" class="py-20 bg-slate-900 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-emerald-400 font-semibold text-sm tracking-widest uppercase"><i class="fa-solid fa-brain mr-1"></i> Thử Thách Kiến Thức</span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">Trắc Nghiệm Động Vật Tây Nguyên</h2>
+                <p class="text-slate-400 text-sm mt-2">Kiểm tra sự hiểu biết của bạn về các loài thiên nhiên hoang dã quý hiếm.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 sm:p-10 border border-slate-800 shadow-2xl relative" id="quiz-card">
+                
+                <!-- Quiz Header Progress -->
+                <div class="flex justify-between items-center mb-6 text-sm text-slate-400">
+                    <span id="quiz-progress-text">Câu hỏi 1 / 4</span>
+                    <span id="quiz-score-text" class="text-emerald-400 font-bold">Điểm: 0</span>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-800 h-2 rounded-full mb-8 overflow-hidden">
+                    <div id="quiz-bar" class="bg-emerald-500 h-full w-1/4 transition-all duration-300"></div>
+                </div>
+
+                <!-- Quiz Content Dynamic -->
+                <div id="quiz-content">
+                    <h3 id="quiz-question" class="text-xl font-bold text-white mb-6">Câu hỏi ở đây...</h3>
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Quiz Result State (Hidden by default) -->
+                <div id="quiz-result" class="hidden text-center py-6">
+                    <div class="w-20 h-20 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-500/40">
+                        <i class="fa-solid fa-trophy text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Hoàn Thành Bài Trắc Nghiệm!</h3>
+                    <p id="quiz-final-score" class="text-slate-300 text-lg mb-6">Bạn đạt <span class="text-emerald-400 font-bold">4/4</span> câu trả lời đúng.</p>
+                    <button onclick="resetQuiz()" class="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Thử lại
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSERVATION PLEDGE / CALL TO ACTION SECTION -->
+    <section id="pledge" class="py-20 bg-gradient-to-b from-slate-900 to-emerald-950 text-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <i class="fa-solid fa-hand-holding-heart text-5xl text-emerald-400 mb-4 animate-bounce"></i>
+            <h2 class="text-3xl sm:text-5xl font-black mb-4">Cam Kết Bảo Vệ Động Vật Hoang Dã</h2>
+            <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+                Nói không với thịt thú rừng, không sử dụng các sản phẩm từ động vật hoang dã trái phép. Hãy trở thành một đại sứ bảo vệ rừng xanh Tây Nguyên!
+            </p>
+
+            <form id="pledge-form" onsubmit="handlePledge(event)" class="max-w-md mx-auto space-y-4">
+                <input type="text" id="pledge-name" placeholder="Họ và tên của bạn..." required
+                    class="w-full px-5 py-3.5 bg-slate-900/90 border border-emerald-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400">
+                <button type="submit" class="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-lg rounded-xl shadow-lg shadow-emerald-900/50 transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-pen-nib mr-2"></i> Ký Cam Kết Ngay
+                </button>
+            </form>
+
+            <div id="pledge-success" class="hidden mt-6 p-4 rounded-xl bg-emerald-900/60 border border-emerald-500 text-emerald-200">
+                <i class="fa-solid fa-circle-check text-2xl mb-1 text-emerald-400 block"></i>
+                <span class="font-bold text-lg">Cảm ơn bạn đã tham gia cam kết!</span>
+                <p class="text-sm text-emerald-300/80 mt-1">Cùng nhau, chúng ta bảo vệ ngôi nhà chung cho muôn loài.</p>
+            </div>
+            
+            <!-- Pledge count indicator -->
+            <div class="mt-8 text-slate-400 text-sm">
+                Đã có <span id="pledge-count" class="text-emerald-400 font-bold text-base">1,482</span> người ký cam kết bảo tồn năm nay.
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 text-slate-400 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-tree text-emerald-500 text-xl"></i>
+                <span class="text-slate-200 font-bold">Bảo Tồn Động Vật Tây Nguyên</span>
+            </div>
+            <p class="text-xs text-slate-500 text-center">
+                Thông tin được tổng hợp từ Sách Đỏ IUCN & Tổ chức Bảo tồn Thiên nhiên Thế giới (WWF).
+            </p>
+            <div class="flex space-x-4 text-slate-400">
+                <a href="#" class="hover:text-emerald-400 transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-emerald-400 transition"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="hover:text-emerald-400 transition"><i class="fa-solid fa-globe"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAIL MODAL -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="glass-card bg-slate-900 border border-slate-700 w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl relative my-8 max-h-[90vh] flex flex-col">
+            
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-950/70 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Modal Content Scrollable -->
+            <div class="overflow-y-auto p-6 sm:p-8 space-y-6">
+                <!-- Header with Image -->
+                <div class="relative h-64 sm:h-72 -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-6 overflow-hidden">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-6 right-6">
+                        <span id="modal-status" class="px-3 py-1 text-xs font-bold rounded-full bg-rose-600 text-white"></span>
+                        <h2 id="modal-title" class="text-3xl font-extrabold text-white mt-2"></h2>
+                        <p id="modal-latin" class="text-emerald-400 italic text-sm font-medium"></p>
+                    </div>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400 block font-semibold uppercase">Sinh cảnh / Phân bố</span>
+                        <p id="modal-habitat" class="text-slate-200 text-sm mt-1"></p>
+                    </div>
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400 block font-semibold uppercase">Số lượng ước tính</span>
+                        <p id="modal-population" class="text-slate-200 text-sm mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- Detailed Specs -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-emerald-400"></i> Đặc điểm nhận dạng & Tinh hoa loài
+                    </h3>
+                    <p id="modal-description" class="text-slate-300 text-sm leading-relaxed"></p>
+                </div>
+
+                <!-- Threat factors -->
+                <div>
+                    <h3 class="text-lg font-bold text-rose-400 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Mối đe dọa chính
+                    </h3>
+                    <p id="modal-threats" class="text-slate-300 text-sm leading-relaxed"></p>
+                </div>
+
+                <!-- Conservation Solutions -->
+                <div class="bg-emerald-950/40 border border-emerald-800/60 p-4 rounded-xl">
+                    <h3 class="text-lg font-bold text-emerald-300 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i> Giải pháp bảo tồn
+                    </h3>
+                    <p id="modal-solutions" class="text-emerald-100/90 text-sm leading-relaxed"></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // DATA: Dynamic list of endangered animals in Central Highlands
+        const animalsData = [
+            {
+                id: 'saola',
+                name: 'Sao La',
+                latin: 'Pseudoryx nghetinhensis',
+                status: 'CR',
+                statusText: 'Cực kỳ nguy cấp (CR)',
+                image: 'https://images.unsplash.com/photo-1574063413132-355dbfd83e0c?auto=format&fit=crop&q=80&w=800',
+                summary: 'Được mệnh danh là "Kỳ lân Châu Á", phát hiện lần đầu năm 1992, một trong những phát hiện động vật học quan trọng nhất thế kỷ 20.',
+                habitat: 'Rừng già nguyên sinh dọc dãi Trường Sơn, Tây Nguyên.',
+                population: 'Dưới 100 cá thể (rất hiếm)',
+                description: 'Sao la sở hữu cặp sừng dài thẳng đặc trưng, vết trắng quanh mắt. Chúng sống ẩn dật tại các vùng núi cao hẻo lánh và cực kỳ nhạy cảm với sự can thiệp của con người.',
+                threats: 'Mất môi trường sống do phá rừng, dính bẫy săn bắt trộm dành cho các loài thú khác.',
+                solutions: 'Thành lập các khu bảo tồn sao la trọng điểm, tháo gỡ bẫy dây thép, ứng dụng công nghệ bẫy ảnh hiện đại.'
+            },
+            {
+                id: 'voi-tay-nguyen',
+                name: 'Voi Châu Á (Voi Tây Nguyên)',
+                latin: 'Elephas maximus',
+                status: 'EN',
+                statusText: 'Nguy cấp (EN)',
+                image: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&q=80&w=800',
+                summary: 'Biểu tượng văn hóa đại ngàn Tây Nguyên. Hiện nay quần thể voi hoang dã đang suy giảm nghiêm trọng.',
+                habitat: 'Rừng khộp VQG Yok Đôn và các vùng lân cận Đắk Lắk, Kon Tum.',
+                population: 'Khoảng 80 - 100 cá thể hoang dã',
+                description: 'Loài thú khổng lồ hiền hòa, đóng vai trò phát tán hạt giống và cân bằng hệ sinh thái rừng Tây Nguyên. Voi có tập tính sống theo đàn do voi cái trưởng thành dẫn dắt.',
+                threats: 'Xung đột giữa người và voi khi sinh cảnh bị thu hẹp, nạn săn bắt ngà voi trái phép.',
+                solutions: 'Chuyển đổi mô hình du lịch thân thiện với voi (không cưỡi voi), thiết lập hành lang di chuyển sinh thái cho đàn voi.'
+            },
+            {
+                id: 'cha-va-chan-xam',
+                name: 'Chà Vá Chân Xám',
+                latin: 'Pygathrix cinereus',
+                status: 'CR',
+                statusText: 'Cực kỳ nguy cấp (CR)',
+                image: 'https://images.unsplash.com/photo-1540573133985-778788177267?auto=format&fit=crop&q=80&w=800',
+                summary: 'Loài linh trưởng đặc hữu của Việt Nam, nằm trong top 25 loài linh trưởng nguy cấp nhất thế giới.',
+                habitat: 'VQG Kon Ka Kinh, Gia Lai, Kon Tum, Quảng Nam.',
+                population: 'Khoảng 1.000 - 1.500 cá thể',
+                description: 'Nổi bật với bộ lông màu xám bạc, khuôn mặt màu cam vàng viền lông trắng. Chúng là loài ăn lá cây và sống trên tầng tán rừng cao.',
+                threats: 'Săn bắt làm thịt thú rừng, làm thuốc y học cổ truyền và mất rừng liên kết.',
+                solutions: 'Tăng cường tuần tra bảo vệ rừng, thành lập các nhóm bảo vệ cộng đồng địa phương.'
+            },
+            {
+                id: 'bo-tot',
+                name: 'Bò Tót (Gaur)',
+                latin: 'Bos gaurus',
+                status: 'VU',
+                statusText: 'Sắp nguy cấp (VU)',
+                image: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?auto=format&fit=crop&q=80&w=800',
+                summary: 'Loài bò hoang dã lớn nhất thế giới với cơ bắp cuồn cuộn và 4 chân màu trắng như mang tất.',
+                habitat: 'VQG Yok Đôn, Chư Mom Ray, Bidoup - Núi Bà.',
+                population: 'Khoảng 300 - 500 cá thể tại Việt Nam',
+                description: 'Bò tót đực trưởng thành có thể nặng hơn 1 tấn. Chúng có bờm vai nhô cao và sừng cong hình bán nguyệt rất uy mị.',
+                threats: 'Dịch bệnh lây từ gia súc nhà, nạn săn bắn lấy thịt và gạc trang trí.',
+                solutions: 'Tách biệt vùng chăn thả gia súc nội địa với vùng lõi rừng quốc gia, giám sát dịch bệnh.'
+            },
+            {
+                id: 'ho-dong-duong',
+                name: 'Hổ Đông Dương',
+                latin: 'Panthera tigris corbetti',
+                status: 'CR',
+                statusText: 'Cực kỳ nguy cấp (CR)',
+                image: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&q=80&w=800',
+                summary: 'Chúa tể sơn lâm Tây Nguyên. Hiện nay cực kỳ hiếm gặp ngoài tự nhiên và nguy cơ đã tuyệt chủng tại chỗ rất cao.',
+                habitat: 'Rừng sâu giáp biên giới Việt - Lào - Campuchia.',
+                population: 'Rất ít hoặc có thể đã vắng bóng ngoài tự nhiên',
+                description: 'Loài ăn thịt đỉnh bàng trong chuỗi thức ăn. Hổ Đông Dương có kích thước nhỏ hơn hổ Siberia nhưng khả năng săn mồi trong rừng rậm vô cùng tinh nhuệ.',
+                threats: 'Nạn săn bắt lấy xương nấu cao và sự cạn kiệt con mồi (hươu, nai, lợn rừng).',
+                solutions: 'Bảo vệ nghiêm ngặt hành lang xanh xuyên biên giới, nhân giống bảo tồn trong môi trường bán tự nhiên.'
+            },
+            {
+                id: 'gau-cho',
+                name: 'Gấu Chó & Gấu Ngựa',
+                latin: 'Helarctos malayanus / Ursus thibetanus',
+                status: 'VU',
+                statusText: 'Sắp nguy cấp (VU)',
+                image: 'https://images.unsplash.com/photo-1589656966895-2f33e7653819?auto=format&fit=crop&q=80&w=800',
+                summary: 'Hai loài gấu đặc đặc trưng của đại ngàn Tây Nguyên với vệt lông hình chữ V hoặc móng ngựa trên ngực.',
+                habitat: 'Rừng lá rộng thường xanh trên toàn khu vực Tây Nguyên.',
+                population: 'Đang suy giảm nhanh',
+                description: 'Gấu chó nhỏ hơn, giỏi trèo cây ăn mật; gấu ngựa to lớn hơn. Cả hai loài đều đóng vai trò quan trọng trong việc cân bằng các loài côn trùng và thực vật.',
+                threats: 'Nạn hút mật gấu và bẫy bắt gấu con nuôi nhốt làm cảnh.',
+                solutions: 'Tăng cường cứu hộ từ trung tâm bảo tồn gấu, đóng cửa các cơ sở nuôi gấu lấy mật trái phép.'
+            },
+            {
+                id: 'vuon-ma-vang',
+                name: 'Vượn Đen Má Vàng',
+                latin: 'Nomascus gabriellae',
+                status: 'EN',
+                statusText: 'Nguy cấp (EN)',
+                image: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&q=80&w=800',
+                summary: 'Nổi tiếng với tiếng hót vang vọng khắp núi rừng Tây Nguyên vào mỗi buổi sáng sớm.',
+                habitat: 'VQG Chư Yang Sin, Bidoup - Núi Bà.',
+                population: 'Khoảng 2.000 cá thể',
+                description: 'Con đực có màu đen toàn thân với hai má màu vàng cam; con gái khi trưởng thành chuyển sang màu vàng nhạt. Chúng di chuyển bằng cách chuyền cành cực kỳ nhanh nhẹn.',
+                threats: 'Mất rừng chia cắt quần thể, tiếng hót lộ vị trí khiến chúng dễ bị thợ săn phát hiện.',
+                solutions: 'Bảo vệ các khu vực rừng liên tục, lắp đặt camera giám sát âm thanh tự động.'
+            }
+        ];
+
+        // PARK DATA FOR INTERACTIVE MAP
+        const parksData = [
+            {
+                name: 'VQG Yok Đôn',
+                location: 'Buôn Đôn, Đắk Lắk',
+                img: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&q=80&w=1000',
+                area: '~115,545 ha',
+                focus: 'Voi châu Á, Bò tót'
+            },
+            {
+                name: 'VQG Chư Yang Sin',
+                location: 'Krông Bông, Đắk Lắk',
+                img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&q=80&w=1000',
+                area: '~58,947 ha',
+                focus: 'Vượn má vàng, Chà vá chân xám'
+            },
+            {
+                name: 'VQG Kon Ka Kinh',
+                location: 'Mang Yang, Gia Lai',
+                img: 'https://images.unsplash.com/photo-1511497584788-876761465586?auto=format&fit=crop&q=80&w=1000',
+                area: '~41,780 ha',
+                focus: 'Chà vá chân xám, Ô rốc'
+            },
+            {
+                name: 'VQG Bidoup - Núi Bà',
+                location: 'Lạc Dương, Lâm Đồng',
+                img: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&q=80&w=1000',
+                area: '~70,038 ha',
+                focus: 'Thông 2 lá dẹt, Mi gáy đen'
+            },
+            {
+                name: 'VQG Chư Mom Ray',
+                location: 'Sa Thầy, Kon Tum',
+                img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=1000',
+                area: '~56,621 ha',
+                focus: 'Hổ Đông Dương, Gấu chó'
+            }
+        ];
+
+        // QUIZ DATA
+        const quizQuestions = [
+            {
+                question: 'Loài động vật nào được gọi là "Kỳ lân Châu Á" phát hiện ở dải Trường Sơn - Tây Nguyên?',
+                options: ['Voi Tây Nguyên', 'Bò Tót', 'Sao La', 'Chà Vá Chân Xám'],
+                answer: 2
+            },
+            {
+                question: 'Vườn Quốc Gia nào nổi tiếng là nơi bảo tồn duy nhất hệ sinh thái Rừng Khộp tại Việt Nam?',
+                options: ['VQG Bidoup - Núi Bà', 'VQG Yok Đôn', 'VQG Kon Ka Kinh', 'VQG Chư Yang Sin'],
+                answer: 1
+            },
+            {
+                question: 'Mức độ nguy cấp (IUCN) nào cao nhất thể hiện nguy cơ tuyệt chủng ngoài tự nhiên?',
+                options: ['VU (Sắp nguy cấp)', 'EN (Nguy cấp)', 'CR (Cực kỳ nguy cấp)', 'NT (Gần nguy cấp)'],
+                answer: 2
+            },
+            {
+                question: 'Đặc điểm nhận dạng của loài Bò Tót (Gaur) hoang dã là gì?',
+                options: ['Có vệt lông trắng ở cổ', '4 chân màu trắng như mang tất', 'Có 2 vệt đốm xám trên mặt', 'Đuôi xòe rộng như chiếc quạt'],
+                answer: 1
+            }
+        ];
+
+        // STATE VARIABLES
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let activeFilter = 'ALL';
+
+        // INITIALIZATION ON DOM LOADED
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSpeciesGrid(animalsData);
+            initFilterButtons();
+            initSearch();
+            loadQuizQuestion();
+            initMobileMenu();
+        });
+
+        // RENDER SPECIES GRID
+        function renderSpeciesGrid(data) {
+            const grid = document.getElementById('species-grid');
+            const emptyState = document.getElementById('empty-state');
+            grid.innerHTML = '';
+
+            if (data.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            data.forEach(animal => {
+                let badgeColor = 'bg-rose-600 text-white';
+                if (animal.status === 'EN') badgeColor = 'bg-amber-600 text-white';
+                if (animal.status === 'VU') badgeColor = 'bg-yellow-600 text-slate-950 font-bold';
+
+                const cardHtml = `
+                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 transform hover:-translate-y-2 flex flex-col group shadow-lg">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="${animal.image}" alt="${animal.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-extrabold ${badgeColor} shadow-md tracking-wider">
+                                ${animal.status}
+                            </span>
+                        </div>
+                        
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">${animal.name}</h3>
+                                <p class="text-xs text-emerald-400/80 italic font-medium mt-0.5 mb-3">${animal.latin}</p>
+                                <p class="text-slate-300 text-sm line-clamp-3 leading-relaxed mb-4">${animal.summary}</p>
+                            </div>
+
+                            <button onclick="openModal('${animal.id}')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 border border-slate-700 hover:border-emerald-500">
+                                <span>Xem chi tiết</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // FILTER BUTTONS EVENT
+        function initFilterButtons() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-emerald-600', 'text-white');
+                        b.classList.add('bg-slate-800');
+                    });
+
+                    btn.classList.remove('bg-slate-800');
+                    btn.classList.add('bg-emerald-600', 'text-white');
+
+                    activeFilter = btn.getAttribute('data-filter');
+                    filterData();
+                });
+            });
+        }
+
+        // SEARCH INPUT EVENT
+        function initSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', () => {
+                filterData();
+            });
+        }
+
+        // FILTER AND SEARCH COMBINED LOGIC
+        function filterData() {
+            const searchValue = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = animalsData.filter(animal => {
+                const matchesFilter = (activeFilter === 'ALL') || (animal.status === activeFilter);
+                const matchesSearch = animal.name.toLowerCase().includes(searchValue) || 
+                                      animal.latin.toLowerCase().includes(searchValue) ||
+                                      animal.summary.toLowerCase().includes(searchValue);
+                return matchesFilter && matchesSearch;
+            });
+
+            renderSpeciesGrid(filtered);
+        }
+
+        // MODAL FUNCTIONS
+        function openModal(id) {
+            const animal = animalsData.find(a => a.id === id);
+            if (!animal) return;
+
+            document.getElementById('modal-img').src = animal.image;
+            document.getElementById('modal-title').textContent = animal.name;
+            document.getElementById('modal-latin').textContent = animal.latin;
+            document.getElementById('modal-status').textContent = animal.statusText;
+            document.getElementById('modal-habitat').textContent = animal.habitat;
+            document.getElementById('modal-population').textContent = animal.population;
+            document.getElementById('modal-description').textContent = animal.description;
+            document.getElementById('modal-threats').textContent = animal.threats;
+            document.getElementById('modal-solutions').textContent = animal.solutions;
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on clicking outside overlay
+        document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') {
+                closeModal();
+            }
+        });
+
+        // NATIONAL PARKS SELECTION LOGIC
+        function selectPark(index) {
+            const park = parksData[index];
+            const items = document.querySelectorAll('.park-item');
+
+            items.forEach((item, idx) => {
+                const desc = item.querySelector('.park-desc');
+                const title = item.querySelector('span');
+                if (idx === index) {
+                    desc.classList.remove('hidden');
+                    title.classList.remove('text-slate-200');
+                    title.classList.add('text-emerald-400');
+                    item.classList.add('border-emerald-600/60');
+                } else {
+                    desc.classList.add('hidden');
+                    title.classList.remove('text-emerald-400');
+                    title.classList.add('text-slate-200');
+                    item.classList.remove('border-emerald-600/60');
+                }
+            });
+
+            // Update right preview card
+            const imgEl = document.getElementById('park-img');
+            imgEl.style.opacity = 0;
+            setTimeout(() => {
+                imgEl.src = park.img;
+                document.getElementById('park-title').textContent = park.name;
+                document.getElementById('park-location').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${park.location}`;
+                document.getElementById('park-area').textContent = park.area;
+                document.getElementById('park-focus').textContent = park.focus;
+                imgEl.style.opacity = 1;
+            }, 250);
+        }
+
+        // QUIZ SYSTEM LOGIC
+        function loadQuizQuestion() {
+            const q = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-question').textContent = `${currentQuizIndex + 1}. ${q.question}`;
+            document.getElementById('quiz-progress-text').textContent = `Câu hỏi ${currentQuizIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-score-text').textContent = `Điểm: ${quizScore}`;
+            
+            const progressPct = ((currentQuizIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-bar').style.width = `${progressPct}%`;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-emerald-500 text-slate-200 font-medium transition flex items-center justify-between group';
+                btn.innerHTML = `
+                    <span>${opt}</span>
+                    <i class="fa-regular fa-circle text-slate-600 group-hover:text-emerald-400 transition"></i>
+                `;
+                btn.onclick = () => checkQuizAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selectedIndex, btnElement) {
+            const q = quizQuestions[currentQuizIndex];
+            const allButtons = document.querySelectorAll('#quiz-options button');
+
+            // Disable all buttons after selection
+            allButtons.forEach(b => b.disabled = true);
+
+            if (selectedIndex === q.answer) {
+                btnElement.classList.remove('bg-slate-950/70', 'border-slate-800');
+                btnElement.classList.add('bg-emerald-950/80', 'border-emerald-500', 'text-emerald-300');
+                btnElement.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-400 text-xl';
+                quizScore += 1;
+            } else {
+                btnElement.classList.remove('bg-slate-950/70', 'border-slate-800');
+                btnElement.classList.add('bg-rose-950/80', 'border-rose-500', 'text-rose-300');
+                btnElement.querySelector('i').className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+
+                // Highlight correct answer
+                allButtons[q.answer].classList.remove('bg-slate-950/70', 'border-slate-800');
+                allButtons[q.answer].classList.add('bg-emerald-950/80', 'border-emerald-500', 'text-emerald-300');
+            }
+
+            document.getElementById('quiz-score-text').textContent = `Điểm: ${quizScore}`;
+
+            setTimeout(() => {
+                currentQuizIndex++;
+                if (currentQuizIndex < quizQuestions.length) {
+                    loadQuizQuestion();
+                } else {
+                    showQuizResult();
+                }
+            }, 1200);
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-final-score').innerHTML = `Bạn đạt <span class="text-emerald-400 font-bold text-xl">${quizScore}/${quizQuestions.length}</span> câu trả lời đúng!`;
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        // PLEDGE FORM LOGIC
+        function handlePledge(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('pledge-name').value;
+            if (nameInput.trim() !== '') {
+                document.getElementById('pledge-form').classList.add('hidden');
+                document.getElementById('pledge-success').classList.remove('hidden');
+                
+                // Increment counter animation
+                const counter = document.getElementById('pledge-count');
+                let count = 1482;
+                counter.textContent = (count + 1).toLocaleString();
+            }
+        }
+
+        // MOBILE MENU TOGGLE
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close menu when clicking links
+            const links = menu.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
